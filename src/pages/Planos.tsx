@@ -146,7 +146,7 @@ export function Planos() {
             </div>
           </div>
           
-          <div className="p-16 lg:w-3/5 bg-white">
+          <div className="p-6 sm:p-10 lg:w-3/5 lg:p-16 bg-white">
             <div className="mb-10">
                 <h4 className="text-2xl font-black text-slate-900 tracking-tight mb-2">Finalizar Pedido de Orçamento</h4>
                 <p className="text-slate-500 font-light italic">Sem compromisso, com total discrição.</p>

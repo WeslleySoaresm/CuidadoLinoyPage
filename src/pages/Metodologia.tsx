@@ -93,7 +93,7 @@ export function Metodologia() {
               { 
                 step: "04", 
                 title: "Supervisão de Auditoria", 
-                content: "Controle de qualidade ininterrupto com visitas de enfermagem para assegurar o padrão Cuidoo+.",
+                content: "Controle de qualidade ininterrupto com visitas de enfermagem para assegurar o padrão Cuidado em Casa.",
                 icon: ShieldCheck 
               }
             ].map((item, i) => (
@@ -144,7 +144,7 @@ export function Metodologia() {
             </div>
           </div>
           
-          <div className="p-20 lg:w-3/5 bg-white">
+          <div className="p-6 sm:p-10 lg:w-3/5 lg:p-20 bg-white">
             <div className="mb-12">
               <h4 className="text-3xl font-black text-slate-900 tracking-tighter mb-4">Solicitar Avaliação Técnica</h4>
               <p className="text-slate-400 font-light flex items-center gap-2 italic">

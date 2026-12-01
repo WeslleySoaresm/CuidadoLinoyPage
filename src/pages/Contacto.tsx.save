@@ -8,7 +8,7 @@ export function Contacto() {
         
         <div style={{ backgroundColor: 'white', padding: '32px', borderRadius: '16px', boxShadow: '0 4px 6px rgba(0,0,0,0.1)', marginBottom: '24px' }}>
           <h2 style={{ fontSize: '24px', fontWeight: 'bold', marginBottom: '16px' }}>Informações</h2>
-          <p><strong>Telefone:</strong> (11) 99999-9999</p>
+          <p><strong>Telefone:</strong> (351) 966 280 773</p>
           <p><strong>Email:</strong> contato@cuidarmais.com</p>
           <p><strong>Horário:</strong> Segunda a Sexta, 9h às 18h</p>
         </div>

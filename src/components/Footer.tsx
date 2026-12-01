@@ -19,7 +19,7 @@ export function Footer() {
           {/* Coluna 1: Branding */}
           <div className="space-y-6">
             <h3 className="text-white text-3xl font-black tracking-tighter uppercase">
-              Cuidar<span className="text-[#1E4FD9]">+</span>
+              Cuidado em <span className="text-[#1E4FD9]"> casa</span>
             </h3>
             <p className="text-sm leading-relaxed max-w-xs font-light">
               Líder em atendimento domiciliar humanizado em Portugal. Proporcionamos dignidade e o padrão ouro de saúde no conforto do lar.
@@ -113,15 +113,21 @@ export function Footer() {
 
         {/* Créditos Finais */}
         <div className="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-6 text-[9px] font-bold uppercase tracking-[0.2em] text-slate-500">
-          <p>© {currentYear} Cuidoo + Unipessoal Lda. Todos os direitos reservados.</p>
+          <p>© {currentYear} Cuidado em casa Unipessoal Lda. Todos os direitos reservados.</p>
           <div className="flex gap-8">
-            <a href="#" className="hover:text-white transition-colors">Privacidade</a>
-            <a href="#" className="hover:text-white transition-colors">Cookies</a>
-            <a href="#" className="hover:text-white transition-colors">Termos</a>
+            <Link to="/privacidade" className="hover:text-white transition-colors">Privacidade</Link>
+            <Link to="/cookies" className="hover:text-white transition-colors">Cookies</Link>
+            <Link to="/termos" className="hover:text-white transition-colors">Termos</Link>
+            <button
+              onClick={() => window.dispatchEvent(new Event('cuidado-em-casa:open-cookie-notice'))}
+              className="hover:text-white transition-colors"
+              type="button"
+            >
+              Preferências de cookies
+            </button>
           </div>
         </div>
       </div>
     </footer>
   );
 }
-

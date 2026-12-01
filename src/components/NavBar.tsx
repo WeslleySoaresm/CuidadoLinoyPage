@@ -47,7 +47,7 @@ export function Navbar() {
           {/* Logo */}
           <Link to="/" className="flex items-center gap-1 z-[110]">
             <span className="text-[#1E4FD9] text-2xl font-black tracking-tighter uppercase">
-              Cuidoo<span className="text-[#1E4FD9]">+</span>
+              Cuidado em <span className="text-[#1E4FD9]">Casa</span>
             </span>
           </Link>
 

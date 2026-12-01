@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import emailjs from '@emailjs/browser';
 import { Loader2, CheckCircle2, AlertCircle } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 export function LeadForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -56,11 +57,11 @@ export function LeadForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4 w-full max-w-full px-2 md:px-0">
+    <form onSubmit={handleSubmit} className="mx-auto flex w-full max-w-2xl flex-col gap-4 px-0 sm:px-2">
       
       {/* NOME */}
       <div className="flex flex-col gap-1.5">
-        <label className="text-[11px] font-bold uppercase tracking-widest text-slate-400 ml-1">
+        <label className="ml-1 text-xs font-bold uppercase tracking-widest text-slate-400">
           Nome Completo
         </label>
         <input 
@@ -70,13 +71,13 @@ export function LeadForm() {
           onChange={handleChange}
           type="text" 
           placeholder="Ex: Maria Silva"
-          className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-5 py-4 text-slate-900 focus:ring-2 focus:ring-blue-500 outline-none transition-all placeholder:text-slate-300"
+          className="min-h-14 w-full min-w-0 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-4 text-base text-slate-900 outline-none transition-all placeholder:text-slate-300 focus:ring-2 focus:ring-blue-500 sm:px-5"
         />
       </div>
 
       {/* TELEFONE */}
       <div className="flex flex-col gap-1.5">
-        <label className="text-[11px] font-bold uppercase tracking-widest text-slate-400 ml-1">
+        <label className="ml-1 text-xs font-bold uppercase tracking-widest text-slate-400">
           WhatsApp / Telefone
         </label>
         <input 
@@ -86,13 +87,13 @@ export function LeadForm() {
           onChange={handleChange}
           type="tel" 
           placeholder="+351 999 999 999"
-          className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-5 py-4 text-slate-900 focus:ring-2 focus:ring-blue-500 outline-none transition-all placeholder:text-slate-300"
+          className="min-h-14 w-full min-w-0 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-4 text-base text-slate-900 outline-none transition-all placeholder:text-slate-300 focus:ring-2 focus:ring-blue-500 sm:px-5"
         />
       </div>
 
       {/* CIDADE */}
       <div className="flex flex-col gap-1.5">
-        <label className="text-[11px] font-bold uppercase tracking-widest text-slate-400 ml-1">
+        <label className="ml-1 text-xs font-bold uppercase tracking-widest text-slate-400">
           Cidade
         </label>
         <input 
@@ -102,21 +103,21 @@ export function LeadForm() {
           onChange={handleChange}
           type="text" 
           placeholder="Sua cidade"
-          className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-5 py-4 text-slate-900 focus:ring-2 focus:ring-blue-500 outline-none transition-all placeholder:text-slate-300"
+          className="min-h-14 w-full min-w-0 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-4 text-base text-slate-900 outline-none transition-all placeholder:text-slate-300 focus:ring-2 focus:ring-blue-500 sm:px-5"
         />
       </div>
 
       {/* SELETORES EM GRID */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="flex flex-col gap-1.5">
-          <label className="text-[11px] font-bold uppercase tracking-widest text-slate-400 ml-1">
+          <label className="ml-1 text-xs font-bold uppercase tracking-widest text-slate-400">
             Necessidade
           </label>
           <select 
             name="necessidade"
             value={formData.necessidade}
             onChange={handleChange}
-            className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-5 py-4 text-slate-900 outline-none appearance-none cursor-pointer"
+            className="min-h-14 w-full min-w-0 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-4 text-base text-slate-900 outline-none appearance-none cursor-pointer sm:px-5"
           >
             <option value="Apenas companhia">Apenas companhia</option>
             <option value="Cuidados médicos">Cuidados médicos</option>
@@ -126,14 +127,14 @@ export function LeadForm() {
         </div>
         
         <div className="flex flex-col gap-1.5">
-          <label className="text-[11px] font-bold uppercase tracking-widest text-slate-400 ml-1">
+          <label className="ml-1 text-xs font-bold uppercase tracking-widest text-slate-400">
             Urgência
           </label>
           <select 
             name="urgencia"
             value={formData.urgencia}
             onChange={handleChange}
-            className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-5 py-4 text-slate-900 outline-none appearance-none cursor-pointer"
+            className="min-h-14 w-full min-w-0 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-4 text-base text-slate-900 outline-none appearance-none cursor-pointer sm:px-5"
           >
             <option value="Imediata">Imediata</option>
             <option value="Esta semana">Esta semana</option>
@@ -157,6 +158,14 @@ export function LeadForm() {
           "Solicitar Orçamento Grátis"
         )}
       </button>
+
+      <p className="text-center text-xs leading-relaxed text-slate-500">
+        Os dados serão usados para responder ao seu pedido. Consulte a{' '}
+        <Link className="font-semibold text-blue-700 underline" to="/privacidade">
+          Política de Privacidade
+        </Link>
+        .
+      </p>
 
       {/* FEEDBACK DE STATUS */}
       {status === 'success' && (

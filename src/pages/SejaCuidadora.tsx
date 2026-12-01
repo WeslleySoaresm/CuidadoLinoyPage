@@ -48,7 +48,7 @@ export function SejaCuidadora() {
           <div className="space-y-16">
             <div className="space-y-8">
               <div>
-                <h2 className="text-5xl font-black text-slate-900 mb-8 tracking-tighter">O Padrão Cuidoo+ para profissionais.</h2>
+                <h2 className="text-5xl font-black text-slate-900 mb-8 tracking-tighter">O Padrão Cuidado em Casa para profissionais.</h2>
                 <p className="text-slate-500 text-lg font-light leading-relaxed max-w-lg">
                   Valorizamos a sua vocação com uma estrutura de suporte que garante a sua dignidade e crescimento profissional.
                 </p>
@@ -72,7 +72,7 @@ export function SejaCuidadora() {
                       <span className="text-[10px] font-black uppercase tracking-widest text-green-600">Comunidade VIP</span>
                       <div className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></div>
                     </div>
-                    <h4 className="text-lg font-bold text-slate-900 leading-tight">Círculo de Talentos Cuidoo+</h4>
+                    <h4 className="text-lg font-bold text-slate-900 leading-tight">Círculo de Talentos Cuidado em Casa</h4>
                     <p className="text-xs text-slate-500 mt-1">Receba novas vagas e formações exclusivas em primeira mão.</p>
                   </div>
                   <ArrowRight size={20} className="text-slate-300 group-hover:text-blue-600 group-hover:translate-x-1 transition-all" />
@@ -118,52 +118,52 @@ export function SejaCuidadora() {
           </div>
 
           {/* Lado Direito: Formulário */}
-          <div className="relative lg:sticky lg:top-32">
+          <div className="relative mx-auto w-full max-w-2xl lg:sticky lg:top-32">
             <div className="absolute -inset-10 bg-blue-50/50 rounded-[4rem] -z-10 blur-2xl"></div>
-            <div className="bg-white p-12 rounded-[3.5rem] shadow-[0_50px_100px_rgba(0,0,0,0.06)] border border-gray-100">
-              <div className="text-center mb-10">
+            <div className="rounded-[2rem] border border-gray-100 bg-white p-5 shadow-[0_50px_100px_rgba(0,0,0,0.06)] sm:rounded-[3rem] sm:p-8 lg:rounded-[3.5rem] lg:p-12">
+              <div className="mb-8 text-center sm:mb-10">
                 <div className="w-16 h-16 bg-slate-900 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-xl text-white">
                   <Star fill="currentColor" size={24} className="text-blue-500" />
                 </div>
-                <h3 className="text-3xl font-black text-slate-900 tracking-tight">Pré-Candidatura</h3>
+                <h3 className="text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">Pré-Candidatura</h3>
                 <p className="text-slate-400 font-light mt-2 italic">Acesso exclusivo à nossa rede de elite.</p>
               </div>
 
-              <form onSubmit={handleSubmit} className="space-y-6">
+              <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-6">
                 <div className="space-y-2">
-                  <label className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] ml-1">Nome Completo</label>
+                  <label className="ml-1 text-xs font-black uppercase tracking-widest text-slate-400 sm:text-[10px] sm:tracking-[0.2em]">Nome Completo</label>
                   <input 
                     type="text" 
                     required 
                     placeholder="Ex: Maria Silva"
-                    className="w-full px-6 py-4 bg-slate-50 border border-slate-100 rounded-[1.5rem] focus:ring-2 focus:ring-blue-500 focus:bg-white outline-none transition-all font-medium text-slate-900" 
+                    className="min-h-14 w-full min-w-0 rounded-2xl border border-slate-100 bg-slate-50 px-4 py-4 text-base font-medium text-slate-900 outline-none transition-all focus:bg-white focus:ring-2 focus:ring-blue-500 sm:rounded-[1.5rem] sm:px-6"
                   />
                 </div>
 
-                <div className="grid grid-cols-2 gap-6">
+                <div className="grid min-w-0 grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6">
                   <div className="space-y-2">
-                    <label className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] ml-1">Contacto (PT)</label>
+                    <label className="ml-1 text-xs font-black uppercase tracking-widest text-slate-400 sm:text-[10px] sm:tracking-[0.2em]">Contacto (PT)</label>
                     <input 
                       type="tel" 
                       required 
                       placeholder="9xx xxx xxx"
-                      className="w-full px-6 py-4 bg-slate-50 border border-slate-100 rounded-[1.5rem] focus:ring-2 focus:ring-blue-500 outline-none transition-all font-medium text-slate-900" 
+                      className="min-h-14 w-full min-w-0 rounded-2xl border border-slate-100 bg-slate-50 px-4 py-4 text-base font-medium text-slate-900 outline-none transition-all focus:ring-2 focus:ring-blue-500 sm:rounded-[1.5rem] sm:px-6"
                     />
                   </div>
                   <div className="space-y-2">
-                    <label className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] ml-1">Anos de Exp.</label>
+                    <label className="ml-1 text-xs font-black uppercase tracking-widest text-slate-400 sm:text-[10px] sm:tracking-[0.2em]">Anos de Exp.</label>
                     <input 
                       type="number" 
                       required 
                       placeholder="Ex: 5"
-                      className="w-full px-6 py-4 bg-slate-50 border border-slate-100 rounded-[1.5rem] focus:ring-2 focus:ring-blue-500 outline-none transition-all font-medium text-slate-900" 
+                      className="min-h-14 w-full min-w-0 rounded-2xl border border-slate-100 bg-slate-50 px-4 py-4 text-base font-medium text-slate-900 outline-none transition-all focus:ring-2 focus:ring-blue-500 sm:rounded-[1.5rem] sm:px-6"
                     />
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] ml-1">Especialização Principal</label>
-                  <select className="w-full px-6 py-4 bg-slate-50 border border-slate-100 rounded-[1.5rem] focus:ring-2 focus:ring-blue-500 outline-none transition-all appearance-none cursor-pointer font-medium text-slate-900">
+                  <label className="ml-1 text-xs font-black uppercase tracking-widest text-slate-400 sm:text-[10px] sm:tracking-[0.2em]">Especialização Principal</label>
+                  <select className="min-h-14 w-full min-w-0 rounded-2xl border border-slate-100 bg-slate-50 px-4 py-4 text-base font-medium text-slate-900 outline-none transition-all appearance-none cursor-pointer focus:ring-2 focus:ring-blue-500 sm:rounded-[1.5rem] sm:px-6">
                     <option>Cuidadora Gerontológica</option>
                     <option>Enfermagem / Técnica</option>
                     <option>Apoio Pós-Operatório</option>
@@ -171,17 +171,17 @@ export function SejaCuidadora() {
                   </select>
                 </div>
 
-                <div className="pt-6">
-                  <div className="flex gap-4 mb-8 items-start p-4 bg-blue-50/50 rounded-2xl border border-blue-100/50">
+                <div className="pt-3 sm:pt-6">
+                  <div className="mb-6 flex items-start gap-3 rounded-2xl border border-blue-100/50 bg-blue-50/50 p-4 sm:mb-8 sm:gap-4">
                     <CheckCircle2 className="text-blue-600 w-5 h-5 flex-shrink-0 mt-0.5" />
-                    <p className="text-[11px] text-blue-900 leading-relaxed font-medium">
+                    <p className="text-xs font-medium leading-relaxed text-blue-900 sm:text-[11px]">
                       Ao submeter, confirma que possui autorização de residência e habilitações para exercer funções em Portugal.
                     </p>
                   </div>
                   
                   <button 
                     type="submit" 
-                    className="group w-full bg-slate-950 text-white font-black py-6 rounded-[2rem] hover:bg-blue-600 transition-all shadow-2xl flex items-center justify-center gap-3 active:scale-95 text-xs uppercase tracking-[0.2em]"
+                    className="group flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-slate-950 px-4 py-4 text-center text-xs font-black uppercase tracking-widest text-white shadow-2xl transition-all hover:bg-blue-600 active:scale-95 sm:gap-3 sm:rounded-[2rem] sm:py-6 sm:tracking-[0.2em]"
                   >
                     Submeter Candidatura
                     <ArrowRight className="w-5 h-5 group-hover:translate-x-2 transition-transform" />

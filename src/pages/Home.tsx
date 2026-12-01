@@ -10,13 +10,13 @@ export function Home() {
   // 1. DADOS DOS DEPOIMENTOS
   const testimonials = [
     {
-      quote: "A CUIDOO+ não é uma empresa de serviços, é um porto seguro. O nível de detalhe e carinho que dedicam à minha mãe é algo que eu não acreditava ser possível encontrar em Portugal.",
+      quote: "A Cuidado em Casa não é uma empresa de serviços, é um porto seguro. O nível de detalhe e carinho que dedicam à minha mãe é algo que eu não acreditava ser possível encontrar em Portugal.",
       author: "Dra. Helena Menezes",
       location: "Quinta da Marinha, Cascais",
       image: "https://i.pravatar.cc/100?img=32"
     },
     {
-      quote: "A paz de espírito que sinto ao saber que meu pai está sob a supervisão da Cuidoo+ não tem preço. Protocolos clínicos impecáveis com um toque profundamente humano.",
+      quote: "A paz de espírito que sinto ao saber que meu pai está sob a supervisão da Cuidado em Casa não tem preço. Protocolos clínicos impecáveis com um toque profundamente humano.",
       author: "João Pedro Santos",
       location: "Estoril, Lisboa",
       image: "https://i.pravatar.cc/100?img=12"
@@ -63,12 +63,12 @@ export function Home() {
             <h1 className="text-5xl md:text-[100px] font-black mb-8 leading-[0.9] md:leading-[0.85] tracking-tighter">
               A arte de <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-100 via-blue-400 to-indigo-300 italic font-serif py-2">
-                cuidar bem.
+                Cuidar bem.
               </span>
             </h1>
             
             <p className="text-lg md:text-xl text-slate-400 mb-10 leading-relaxed max-w-lg font-light tracking-wide">
-              Não oferecemos apenas assistência. Desenhamos um ecossistema de bem-estar personalizado para as famílias mais exigentes de Portugal.
+              Apoio domiciliário em Cascais e Lisboa, com acompanhamento personalizado e cuidados no conforto de casa para idosos e famílias.
             </p>
             
             <div className="flex items-center gap-6 md:gap-8 border-l border-white/10 pl-6 md:pl-8">
@@ -127,7 +127,7 @@ export function Home() {
             <img 
               src="/img/cuidadoshome.jpg" 
               className="absolute inset-0 w-full h-full object-cover"
-              alt="Care" 
+              alt="Profissional a prestar cuidados domiciliários a uma pessoa em casa"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent"></div>
             <div className="absolute bottom-8 left-8 md:bottom-16 md:left-16 right-8 md:right-16">
