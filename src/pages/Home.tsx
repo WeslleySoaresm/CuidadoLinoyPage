@@ -6,29 +6,28 @@ import {
 } from 'lucide-react';
 import { LeadForm } from '../components/LeadForm';
 
-export function Home() {
-  // 1. DADOS DOS DEPOIMENTOS
-  const testimonials = [
-    {
-      quote: "A Cuidado em Casa não é uma empresa de serviços, é um porto seguro. O nível de detalhe e carinho que dedicam à minha mãe é algo que eu não acreditava ser possível encontrar em Portugal.",
-      author: "Dra. Helena Menezes",
-      location: "Quinta da Marinha, Cascais",
-      image: "https://i.pravatar.cc/100?img=32"
-    },
-    {
-      quote: "A paz de espírito que sinto ao saber que meu pai está sob a supervisão da Cuidado em Casa não tem preço. Protocolos clínicos impecáveis com um toque profundamente humano.",
-      author: "João Pedro Santos",
-      location: "Estoril, Lisboa",
-      image: "https://i.pravatar.cc/100?img=12"
-    },
-    {
-      quote: "Excelente coordenação e apoio constante. A equipa de enfermagem é extremamente preparada e a comunicação com a família é transparente e imediata.",
-      author: "Maria Antónia Castro",
-      location: "Avenidas Novas, Lisboa",
-      image: "https://i.pravatar.cc/100?img=44"
-    }
-  ];
+const testimonials = [
+  {
+    quote: "A Cuidado em Casa não é uma empresa de serviços, é um porto seguro. O nível de detalhe e carinho que dedicam à minha mãe é algo que eu não acreditava ser possível encontrar em Portugal.",
+    author: "Dra. Helena Menezes",
+    initials: "HM",
+    location: "Quinta da Marinha, Cascais"
+  },
+  {
+    quote: "A paz de espírito que sinto ao saber que meu pai está sob a supervisão da Cuidado em Casa não tem preço. Protocolos clínicos impecáveis com um toque profundamente humano.",
+    author: "João Pedro Santos",
+    initials: "JS",
+    location: "Estoril, Lisboa"
+  },
+  {
+    quote: "Excelente coordenação e apoio constante. A equipa de enfermagem é extremamente preparada e a comunicação com a família é transparente e imediata.",
+    author: "Maria Antónia Castro",
+    initials: "MC",
+    location: "Avenidas Novas, Lisboa"
+  }
+];
 
+export function Home() {
   // 2. LÓGICA DO CARROSSEL
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -41,17 +40,19 @@ export function Home() {
   };
 
   useEffect(() => {
-    const interval = setInterval(nextTestimonial, 8000);
+    const interval = setInterval(() => {
+      setActiveIndex((prev) => (prev === testimonials.length - 1 ? 0 : prev + 1));
+    }, 8000);
     return () => clearInterval(interval);
-  }, [activeIndex]);
+  }, []);
 
   return (
     <div className="min-h-screen bg-[#FDFDFD]">
       
       {/* 1. HERO - LUXO MINIMALISTA */}
       <section className="relative pt-32 md:pt-48 pb-20 md:pb-32 px-4 overflow-hidden bg-[#050A18]">
-        <div className="absolute top-0 right-0 w-[300px] md:w-[800px] h-[300px] md:h-[800px] bg-blue-600/10 rounded-full blur-[100px] md:blur-[150px] pointer-events-none"></div>
-        <div className="absolute -bottom-40 -left-20 w-[500px] h-[500px] bg-indigo-900/20 rounded-full blur-[120px] pointer-events-none"></div>
+        <div className="pointer-events-none absolute right-0 top-0 h-[240px] w-[240px] rounded-full bg-blue-600/10 blur-[40px] md:h-[800px] md:w-[800px] md:blur-[150px]"></div>
+        <div className="pointer-events-none absolute -bottom-20 -left-10 h-[280px] w-[280px] rounded-full bg-indigo-900/20 blur-[40px] md:-bottom-40 md:-left-20 md:h-[500px] md:w-[500px] md:blur-[120px]"></div>
         
         <div className="container mx-auto grid lg:grid-cols-2 gap-12 md:gap-24 items-center relative z-10">
           <div className="text-white">
@@ -126,6 +127,10 @@ export function Home() {
           <div className="lg:col-span-7 relative rounded-[2.5rem] md:rounded-[4rem] overflow-hidden h-[450px] md:h-[700px] shadow-2xl">
             <img 
               src="/img/cuidadoshome.jpg" 
+              width="1080"
+              height="1080"
+              loading="lazy"
+              decoding="async"
               className="absolute inset-0 w-full h-full object-cover"
               alt="Profissional a prestar cuidados domiciliários a uma pessoa em casa"
             />
@@ -186,11 +191,12 @@ export function Home() {
                     </p>
 
                     <div className="flex flex-col items-center gap-4 md:gap-6">
-                      <img 
-                        src={t.image} 
-                        className="w-20 h-20 md:w-24 md:h-24 rounded-full grayscale hover:grayscale-0 transition-all duration-500 border-2 border-blue-600/20 p-2" 
-                        alt={t.author} 
-                      />
+                      <div
+                        aria-hidden="true"
+                        className="flex h-20 w-20 items-center justify-center rounded-full border-2 border-blue-600/20 bg-blue-950 text-xl font-bold text-blue-200 md:h-24 md:w-24"
+                      >
+                        {t.initials}
+                      </div>
                       <div className="text-center">
                         <p className="text-white font-bold text-lg md:text-xl tracking-tight">{t.author}</p>
                         <p className="text-blue-500 font-black uppercase tracking-[0.2em] text-[9px] md:text-[10px]">{t.location}</p>
