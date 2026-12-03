@@ -27,7 +27,7 @@ export function SejaCuidadora() {
         <div className="container mx-auto text-center relative z-10">
           <div className="inline-flex items-center gap-3 px-5 py-2 bg-white/5 border border-white/10 rounded-full mb-10 backdrop-blur-sm">
             <Sparkles size={14} className="text-blue-400" />
-            <span className="text-[10px] font-black tracking-[0.3em] uppercase text-blue-200">Carreiras de Elite 2026</span>
+            <span className="text-[10px] font-black tracking-[0.3em] uppercase text-blue-200">Oportunidades profissionais</span>
           </div>
           
           <h1 className="text-6xl md:text-[90px] font-black text-white mb-10 tracking-tighter leading-[0.85]">
@@ -36,7 +36,7 @@ export function SejaCuidadora() {
           </h1>
           
           <p className="text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed font-light tracking-wide">
-            Não procuramos apenas funcionários. Selecionamos profissionais de excelência para integrar a rede de cuidados mais prestigiada de Portugal.
+            Procuramos profissionais dedicados para prestar cuidados de qualidade e integrar uma equipa próxima das pessoas e das famílias.
           </p>
         </div>
       </section>
@@ -44,17 +44,17 @@ export function SejaCuidadora() {
       <div className="container mx-auto px-4 py-32">
         <div className="grid lg:grid-cols-2 gap-24 items-start">
           
-          {/* Lado Esquerdo: Proposta de Valor + NOVO BOTÃO WHATSAPP */}
+          {/* Proposta de valor e comunidade profissional */}
           <div className="space-y-16">
             <div className="space-y-8">
               <div>
-                <h2 className="text-5xl font-black text-slate-900 mb-8 tracking-tighter">O Padrão Cuidado em Casa para profissionais.</h2>
+                <h2 className="text-5xl font-black text-slate-900 mb-8 tracking-tighter">Uma equipa que valoriza quem cuida.</h2>
                 <p className="text-slate-500 text-lg font-light leading-relaxed max-w-lg">
-                  Valorizamos a sua vocação com uma estrutura de suporte que garante a sua dignidade e crescimento profissional.
+                  Valorizamos a sua vocação e procuramos criar condições para o seu desenvolvimento profissional.
                 </p>
               </div>
 
-              {/* BOTÃO DIFERENCIADO DE WHATSAPP (Comunidade de Elite) */}
+              {/* Comunidade profissional no WhatsApp */}
               <div 
                 onClick={handleWhatsAppGroup}
                 className="relative group cursor-pointer max-w-md"
@@ -69,11 +69,11 @@ export function SejaCuidadora() {
                   </div>
                   <div className="flex-1">
                     <div className="flex items-center gap-2 mb-1">
-                      <span className="text-[10px] font-black uppercase tracking-widest text-green-600">Comunidade VIP</span>
+                      <span className="text-[10px] font-black uppercase tracking-widest text-green-600">Comunidade profissional</span>
                       <div className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></div>
                     </div>
-                    <h4 className="text-lg font-bold text-slate-900 leading-tight">Círculo de Talentos Cuidado em Casa</h4>
-                    <p className="text-xs text-slate-500 mt-1">Receba novas vagas e formações exclusivas em primeira mão.</p>
+                    <h4 className="text-lg font-bold text-slate-900 leading-tight">Comunidade Bons Cuidados</h4>
+                    <p className="text-xs text-slate-500 mt-1">Saiba em primeira mão de novas oportunidades e ações de formação.</p>
                   </div>
                   <ArrowRight size={20} className="text-slate-300 group-hover:text-blue-600 group-hover:translate-x-1 transition-all" />
                 </div>
@@ -84,22 +84,22 @@ export function SejaCuidadora() {
               {[
                 { 
                   icon: Award, 
-                  title: "Remuneração Diferenciada", 
-                  desc: "Pacotes salariais acima da média do setor, refletindo o rigor e a qualidade que exigimos.",
+                  title: "Condições de remuneração",
+                  desc: "Condições remuneratórias adequadas às funções e à experiência dos profissionais.",
                   color: "text-blue-600",
                   bg: "bg-blue-50"
                 },
                 { 
                   icon: Shield, 
-                  title: "Seguro & Proteção", 
-                  desc: "Seguro de responsabilidade civil e apoio jurídico integral para a sua total tranquilidade.",
+                  title: "Seguro e proteção",
+                  desc: "Seguro de responsabilidade civil e apoio relacionado com o exercício das funções.",
                   color: "text-slate-900",
                   bg: "bg-slate-100"
                 },
                 { 
                   icon: Users, 
-                  title: "Mentoria Técnica", 
-                  desc: "Formação contínua com especialistas em Gerontologia e protocolos de saúde internacionais.",
+                  title: "Acompanhamento técnico",
+                  desc: "Oportunidades de aprendizagem e orientação técnica na área dos cuidados.",
                   color: "text-blue-600",
                   bg: "bg-blue-50"
                 }
@@ -117,7 +117,7 @@ export function SejaCuidadora() {
             </div>
           </div>
 
-          {/* Lado Direito: Formulário */}
+          {/* Formulário de pré-candidatura */}
           <div className="relative mx-auto w-full max-w-2xl lg:sticky lg:top-32">
             <div className="absolute -inset-10 bg-blue-50/50 rounded-[4rem] -z-10 blur-2xl"></div>
             <div className="rounded-[2rem] border border-gray-100 bg-white p-5 shadow-[0_50px_100px_rgba(0,0,0,0.06)] sm:rounded-[3rem] sm:p-8 lg:rounded-[3.5rem] lg:p-12">
@@ -126,16 +126,16 @@ export function SejaCuidadora() {
                   <Star fill="currentColor" size={24} className="text-blue-500" />
                 </div>
                 <h3 className="text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">Pré-Candidatura</h3>
-                <p className="text-slate-400 font-light mt-2 italic">Acesso exclusivo à nossa rede de elite.</p>
+                <p className="text-slate-400 font-light mt-2 italic">Partilhe connosco o seu interesse em integrar a equipa.</p>
               </div>
 
               <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-6">
                 <div className="space-y-2">
-                  <label className="ml-1 text-xs font-black uppercase tracking-widest text-slate-400 sm:text-[10px] sm:tracking-[0.2em]">Nome Completo</label>
+                  <label className="ml-1 text-xs font-black uppercase tracking-widest text-slate-400 sm:text-[10px] sm:tracking-[0.2em]">Nome completo</label>
                   <input 
                     type="text" 
                     required 
-                    placeholder="Ex: Maria Silva"
+                    placeholder="Por exemplo: Maria Silva"
                     className="min-h-14 w-full min-w-0 rounded-2xl border border-slate-100 bg-slate-50 px-4 py-4 text-base font-medium text-slate-900 outline-none transition-all focus:bg-white focus:ring-2 focus:ring-blue-500 sm:rounded-[1.5rem] sm:px-6"
                   />
                 </div>
@@ -151,22 +151,22 @@ export function SejaCuidadora() {
                     />
                   </div>
                   <div className="space-y-2">
-                    <label className="ml-1 text-xs font-black uppercase tracking-widest text-slate-400 sm:text-[10px] sm:tracking-[0.2em]">Anos de Exp.</label>
+                    <label className="ml-1 text-xs font-black uppercase tracking-widest text-slate-400 sm:text-[10px] sm:tracking-[0.2em]">Anos de experiência</label>
                     <input 
                       type="number" 
                       required 
-                      placeholder="Ex: 5"
+                      placeholder="Por exemplo, 5"
                       className="min-h-14 w-full min-w-0 rounded-2xl border border-slate-100 bg-slate-50 px-4 py-4 text-base font-medium text-slate-900 outline-none transition-all focus:ring-2 focus:ring-blue-500 sm:rounded-[1.5rem] sm:px-6"
                     />
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <label className="ml-1 text-xs font-black uppercase tracking-widest text-slate-400 sm:text-[10px] sm:tracking-[0.2em]">Especialização Principal</label>
+                  <label className="ml-1 text-xs font-black uppercase tracking-widest text-slate-400 sm:text-[10px] sm:tracking-[0.2em]">Área de especialização</label>
                   <select className="min-h-14 w-full min-w-0 rounded-2xl border border-slate-100 bg-slate-50 px-4 py-4 text-base font-medium text-slate-900 outline-none transition-all appearance-none cursor-pointer focus:ring-2 focus:ring-blue-500 sm:rounded-[1.5rem] sm:px-6">
                     <option>Cuidadora Gerontológica</option>
                     <option>Enfermagem / Técnica</option>
-                    <option>Apoio Pós-Operatório</option>
+                    <option>Apoio pós-operatório</option>
                     <option>Especialista em Demências</option>
                   </select>
                 </div>
@@ -175,7 +175,7 @@ export function SejaCuidadora() {
                   <div className="mb-6 flex items-start gap-3 rounded-2xl border border-blue-100/50 bg-blue-50/50 p-4 sm:mb-8 sm:gap-4">
                     <CheckCircle2 className="text-blue-600 w-5 h-5 flex-shrink-0 mt-0.5" />
                     <p className="text-xs font-medium leading-relaxed text-blue-900 sm:text-[11px]">
-                      Ao submeter, confirma que possui autorização de residência e habilitações para exercer funções em Portugal.
+                      Ao enviar, confirma que possui autorização de residência e as habilitações necessárias para exercer funções em Portugal.
                     </p>
                   </div>
                   
@@ -183,7 +183,7 @@ export function SejaCuidadora() {
                     type="submit" 
                     className="group flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-slate-950 px-4 py-4 text-center text-xs font-black uppercase tracking-widest text-white shadow-2xl transition-all hover:bg-blue-600 active:scale-95 sm:gap-3 sm:rounded-[2rem] sm:py-6 sm:tracking-[0.2em]"
                   >
-                    Submeter Candidatura
+                    Enviar pré-candidatura
                     <ArrowRight className="w-5 h-5 group-hover:translate-x-2 transition-transform" />
                   </button>
                 </div>

@@ -2,7 +2,11 @@ import { useState, type FormEvent } from 'react';
 import { Loader2, CheckCircle2, AlertCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
-export function LeadForm() {
+type LeadFormProps = {
+  selectedPlan?: string;
+};
+
+export function LeadForm({ selectedPlan }: LeadFormProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
 
@@ -11,7 +15,7 @@ export function LeadForm() {
     telefone: '',
     cidade: '',
     necessidade: 'Apenas companhia',
-    urgencia: 'Apenas pesquisando'
+    urgencia: 'Apenas a pesquisar'
   });
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
@@ -36,17 +40,18 @@ export function LeadForm() {
             Cidade: ${formData.cidade}
             Necessidade: ${formData.necessidade}
             Urgência: ${formData.urgencia}
+            ${selectedPlan ? `Plano selecionado: ${selectedPlan}` : ''}
           `,
         },
         import.meta.env.VITE_EMAILJS_PUBLIC_KEY
       );
       setStatus('success');
-      setFormData({ 
-        nome: '', 
-        telefone: '', 
-        cidade: '', 
-        necessidade: 'Apenas companhia', 
-        urgencia: 'Apenas pesquisando' 
+      setFormData({
+        nome: '',
+        telefone: '',
+        cidade: '',
+        necessidade: 'Apenas companhia',
+        urgencia: 'Apenas a pesquisar'
       });
     } catch (error) {
       console.error('Erro ao enviar:', error);
@@ -70,7 +75,7 @@ export function LeadForm() {
           value={formData.nome}
           onChange={handleChange}
           type="text" 
-          placeholder="Ex: Maria Silva"
+          placeholder="Por exemplo: Maria Silva"
           className="min-h-14 w-full min-w-0 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-4 text-base text-slate-900 outline-none transition-all placeholder:text-slate-300 focus:ring-2 focus:ring-blue-500 sm:px-5"
         />
       </div>
@@ -78,7 +83,7 @@ export function LeadForm() {
       {/* TELEFONE */}
       <div className="flex flex-col gap-1.5">
         <label className="ml-1 text-xs font-bold uppercase tracking-widest text-slate-400">
-          WhatsApp / Telefone
+          Telemóvel / WhatsApp
         </label>
         <input 
           required
@@ -94,7 +99,7 @@ export function LeadForm() {
       {/* CIDADE */}
       <div className="flex flex-col gap-1.5">
         <label className="ml-1 text-xs font-bold uppercase tracking-widest text-slate-400">
-          Cidade
+          Localidade
         </label>
         <input 
           required
@@ -102,7 +107,7 @@ export function LeadForm() {
           value={formData.cidade}
           onChange={handleChange}
           type="text" 
-          placeholder="Sua cidade"
+          placeholder="A sua localidade"
           className="min-h-14 w-full min-w-0 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-4 text-base text-slate-900 outline-none transition-all placeholder:text-slate-300 focus:ring-2 focus:ring-blue-500 sm:px-5"
         />
       </div>
@@ -122,7 +127,7 @@ export function LeadForm() {
             <option value="Apenas companhia">Apenas companhia</option>
             <option value="Cuidados médicos">Cuidados médicos</option>
             <option value="Pós-operatório">Pós-operatório</option>
-            <option value="Atendimento 12h/24h">Atendimento 12h/24h</option>
+            <option value="Atendimento 12h/24h">Acompanhamento durante 12 ou 24 horas</option>
           </select>
         </div>
         
@@ -138,7 +143,7 @@ export function LeadForm() {
           >
             <option value="Imediata">Imediata</option>
             <option value="Esta semana">Esta semana</option>
-            <option value="Apenas pesquisando">Apenas pesquisando</option>
+            <option value="Apenas a pesquisar">Apenas a pesquisar</option>
           </select>
         </div>
       </div>
@@ -152,15 +157,15 @@ export function LeadForm() {
         {isSubmitting ? (
           <>
             <Loader2 size={16} className="animate-spin" />
-            Enviando...
+            A enviar...
           </>
         ) : (
-          "Solicitar Orçamento Grátis"
+          "Pedir orçamento gratuito"
         )}
       </button>
 
       <p className="text-center text-xs leading-relaxed text-slate-500">
-        Os dados serão usados para responder ao seu pedido. Consulte a{' '}
+        Os seus dados serão utilizados para responder ao pedido. Consulte a{' '}
         <Link className="font-semibold text-blue-700 underline" to="/privacidade">
           Política de Privacidade
         </Link>
@@ -171,14 +176,14 @@ export function LeadForm() {
       {status === 'success' && (
         <div className="mt-4 p-4 bg-green-50 border border-green-100 text-green-700 rounded-2xl flex items-center gap-3 animate-in fade-in zoom-in duration-300">
           <CheckCircle2 size={18} />
-          <span className="text-xs font-bold uppercase tracking-tight">Recebido com sucesso! Entraremos em contacto.</span>
+          <span className="text-xs font-bold uppercase tracking-tight">Pedido recebido. Entraremos em contacto consigo.</span>
         </div>
       )}
 
       {status === 'error' && (
         <div className="mt-4 p-4 bg-red-50 border border-red-100 text-red-700 rounded-2xl flex items-center gap-3 animate-in fade-in zoom-in duration-300">
           <AlertCircle size={18} />
-          <span className="text-xs font-bold uppercase tracking-tight">Erro ao enviar. Tente novamente ou use o WhatsApp.</span>
+          <span className="text-xs font-bold uppercase tracking-tight">Não foi possível enviar o pedido. Tente novamente ou contacte-nos pelo WhatsApp.</span>
         </div>
       )}
     </form>

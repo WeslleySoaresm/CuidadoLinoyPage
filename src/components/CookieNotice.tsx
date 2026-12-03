@@ -41,9 +41,9 @@ export function CookieNotice() {
         <div className="space-y-2">
           <h2 className="font-bold text-slate-900">Cookies e armazenamento local</h2>
           <p className="text-sm leading-relaxed text-slate-600">
-            A análise do código atual não identificou ferramentas de publicidade ou analytics.
-            Guardamos apenas esta preferência no seu navegador. Serviços externos abertos por si
-            podem ter práticas próprias.
+            A análise do código atual não identificou ferramentas de publicidade ou análise estatística.
+            Guardamos apenas esta preferência no seu navegador. Os serviços externos que abrir
+            poderão utilizar tecnologias próprias.
           </p>
           <Link className="text-sm font-semibold text-blue-700 underline" to="/cookies">
             Consultar a política de cookies
@@ -54,7 +54,7 @@ export function CookieNotice() {
           onClick={dismissNotice}
           type="button"
         >
-          Entendi
+          Compreendi
         </button>
       </div>
     </aside>

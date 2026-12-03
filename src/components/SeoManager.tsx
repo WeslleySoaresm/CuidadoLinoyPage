@@ -5,38 +5,53 @@ const siteUrl = 'https://ocuidadoemcasa.com';
 
 const pageMetadata: Record<string, { title: string; description: string; noindex?: boolean }> = {
   '/': {
-    title: 'Apoio Domiciliário em Cascais e Lisboa | Cuidado em Casa',
+    title: 'Cuidados ao Domicílio em Lisboa, Cascais e Oeiras | Bons Cuidados',
     description:
-      'Apoio domiciliário em Cascais e Lisboa, com acompanhamento personalizado, apoio a idosos e cuidados no conforto de casa. Peça informações à Cuidado em Casa.',
+      'Cuidados ao domicílio para idosos em Lisboa, Cascais, Carcavelos e Oeiras. Acompanhamento próximo, respeito pelas rotinas e apoio à família.',
+  },
+  '/quem-somos': {
+    title: 'Quem Somos | Cuidados ao Domicílio com Proximidade',
+    description:
+      'Conheça a empresa Bons Cuidados: acompanhamento de idosos ao domicílio com atenção individualizada, segurança e comunicação próxima com a família.',
+  },
+  '/servicos': {
+    title: 'Serviços de Apoio Domiciliário a Idosos | Bons Cuidados',
+    description:
+      'Cuidados ao domicílio, acompanhamento de idosos, apoio noturno, vigilância e assistência noturna, cuidados pós-operatórios e higiene em Lisboa, Cascais e Oeiras.',
+  },
+  '/zonas-de-atendimento': {
+    title: 'Zonas de Atendimento em Lisboa, Cascais e Oeiras',
+    description:
+      'Consulte as zonas de cuidados ao domicílio em Lisboa, Cascais, Carcavelos e Oeiras e confirme a disponibilidade na sua localidade.',
   },
   '/metodologia': {
-    title: 'Metodologia de Cuidados Domiciliários | Cuidado em Casa',
+    title: 'Metodologia de Cuidados Domiciliários | Bons Cuidados',
     description:
-      'Conheça a metodologia de acompanhamento domiciliário da Cuidado em Casa: avaliação das necessidades, plano personalizado e acompanhamento da família.',
+      'Conheça a metodologia de acompanhamento domiciliário da empresa Bons Cuidados: avaliação das necessidades, plano personalizado e acompanhamento da família.',
   },
   '/planos': {
-    title: 'Planos e Preços de Apoio Domiciliário | Cuidado em Casa',
+    title: 'Planos e Preços de Apoio Domiciliário | Bons Cuidados',
     description:
-      'Compare opções de apoio domiciliário e cuidados em casa. Solicite um orçamento personalizado para as necessidades da sua família.',
+      'Conheça as opções de apoio domiciliário e cuidados em casa. Peça um orçamento adaptado às necessidades da sua família.',
   },
   '/seja-cuidadora': {
-    title: 'Trabalhe Conosco | Candidatura a Cuidadora em Portugal',
+    title: 'Trabalhe Connosco | Candidatura a Cuidadora em Portugal',
     description:
-      'Conheça oportunidades para profissionais de cuidados domiciliários e envie uma pré-candidatura à equipa Cuidado em Casa.',
+      'Conheça oportunidades para profissionais de cuidados domiciliários e envie a sua pré-candidatura à equipa Bons Cuidados.',
   },
   '/privacidade': {
-    title: 'Política de Privacidade | Cuidado em Casa',
-    description: 'Saiba como a Cuidado em Casa trata os dados enviados através do site.',
+    title: 'Política de Privacidade | Bons Cuidados',
+    description: 'Saiba como a empresa Bons Cuidados trata os dados enviados através do site.',
     noindex: true,
   },
   '/cookies': {
-    title: 'Política de Cookies | Cuidado em Casa',
+    title: 'Política de Cookies | Bons Cuidados',
     description: 'Consulte informações sobre cookies e armazenamento local utilizados neste site.',
     noindex: true,
   },
   '/termos': {
-    title: 'Termos de Utilização | Cuidado em Casa',
-    description: 'Consulte os termos de utilização do site Cuidado em Casa.',
+    title: 'Termos de Utilização | Bons Cuidados',
+    description: 'Consulte os termos de utilização do site da empresa Bons Cuidados.',
     noindex: true,
   },
 };
@@ -58,7 +73,7 @@ export function SeoManager() {
 
   useEffect(() => {
     const metadata = pageMetadata[pathname] ?? {
-      title: 'Página não encontrada | Cuidado em Casa',
+      title: 'Página não encontrada | Bons Cuidados',
       description: 'A página solicitada não foi encontrada.',
     };
     const isKnownPage = Object.hasOwn(pageMetadata, pathname);
@@ -75,7 +90,7 @@ export function SeoManager() {
     );
     setMeta('property', 'og:locale', 'pt_PT');
     setMeta('property', 'og:type', 'website');
-    setMeta('property', 'og:site_name', 'Cuidado em Casa');
+    setMeta('property', 'og:site_name', 'Bons Cuidados');
     setMeta('property', 'og:title', metadata.title);
     setMeta('property', 'og:description', metadata.description);
     setMeta('property', 'og:url', canonicalUrl);
@@ -96,12 +111,13 @@ export function SeoManager() {
     const structuredData = {
       '@context': 'https://schema.org',
       '@type': 'Organization',
-      name: 'Cuidado em Casa',
+      name: 'Bons Cuidados',
       url: siteUrl,
       telephone: '+351 966 280 773',
       areaServed: [
         { '@type': 'AdministrativeArea', name: 'Cascais' },
         { '@type': 'AdministrativeArea', name: 'Lisboa' },
+        { '@type': 'AdministrativeArea', name: 'Oeiras' },
       ],
     };
     let structuredDataScript = document.getElementById('organization-structured-data');

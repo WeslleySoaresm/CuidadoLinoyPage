@@ -1,20 +1,21 @@
 import { useState, useEffect } from 'react';
 import { 
-  Shield, Heart, CheckCircle2, ArrowRight, Star, 
-  Quote, Award, CheckSquare, BellRing, Sparkles, 
+  Heart, CheckCircle2, ArrowRight, Star,
+  Quote, BellRing, Sparkles,
   ChevronLeft, ChevronRight 
 } from 'lucide-react';
 import { LeadForm } from '../components/LeadForm';
+import { getWhatsAppUrl } from '../utils/whatsapp';
 
 const testimonials = [
   {
-    quote: "A Cuidado em Casa não é uma empresa de serviços, é um porto seguro. O nível de detalhe e carinho que dedicam à minha mãe é algo que eu não acreditava ser possível encontrar em Portugal.",
+    quote: 'A empresa Bons Cuidados não é apenas um serviço: é um porto seguro. A atenção e o carinho dedicados à minha mãe são algo que julgava não ser possível encontrar em Portugal.',
     author: "Dra. Helena Menezes",
     initials: "HM",
     location: "Quinta da Marinha, Cascais"
   },
   {
-    quote: "A paz de espírito que sinto ao saber que meu pai está sob a supervisão da Cuidado em Casa não tem preço. Protocolos clínicos impecáveis com um toque profundamente humano.",
+    quote: 'A tranquilidade de saber que o meu pai está acompanhado pela equipa da Bons Cuidados não tem preço. Cuidados rigorosos, com um toque profundamente humano.',
     author: "João Pedro Santos",
     initials: "JS",
     location: "Estoril, Lisboa"
@@ -58,7 +59,7 @@ export function Home() {
           <div className="text-white">
             <div className="inline-flex items-center gap-3 px-4 py-2 bg-white/5 border border-white/10 rounded-full mb-8 backdrop-blur-sm">
               <Sparkles size={14} className="text-blue-400" />
-              <span className="text-[9px] md:text-[10px] font-black tracking-[0.3em] uppercase text-blue-200">O padrão ouro em cuidados de saúde</span>
+              <span className="text-[9px] md:text-[10px] font-black tracking-[0.3em] uppercase text-blue-200">Cuidados de qualidade, com atenção humana</span>
             </div>
             
             <h1 className="text-5xl md:text-[100px] font-black mb-8 leading-[0.9] md:leading-[0.85] tracking-tighter">
@@ -69,30 +70,37 @@ export function Home() {
             </h1>
             
             <p className="text-lg md:text-xl text-slate-400 mb-10 leading-relaxed max-w-lg font-light tracking-wide">
-              Apoio domiciliário em Cascais e Lisboa, com acompanhamento personalizado e cuidados no conforto de casa para idosos e famílias.
+              Cuidados ao domicílio em Cascais e Lisboa, com acompanhamento personalizado para pessoas idosas e respetivas famílias.
             </p>
             
-            <div className="flex items-center gap-6 md:gap-8 border-l border-white/10 pl-6 md:pl-8">
-               <div>
-                  <p className="text-2xl md:text-3xl font-bold text-white mb-1">9.8</p>
-                  <p className="text-[10px] uppercase tracking-widest text-slate-500 font-bold">NPS Score</p>
+            <div className="grid grid-cols-3 items-center gap-3 border-l border-white/10 pl-4 sm:gap-6 sm:pl-8">
+               <div className="min-w-0">
+                  <p className="text-2xl md:text-3xl font-bold text-white mb-1">9,8</p>
+                  <p className="text-[9px] uppercase tracking-wide text-slate-500 font-bold sm:text-[10px] sm:tracking-widest">Índice de recomendação</p>
                </div>
-               <div className="h-10 w-[1px] bg-white/10"></div>
-               <div>
+               <div className="min-w-0">
+                  <p className="text-2xl font-bold text-white mb-1 md:text-3xl">5 anos</p>
+                  <p className="text-[9px] uppercase tracking-wide text-slate-500 font-bold sm:text-[10px] sm:tracking-widest">No mercado português</p>
+               </div>
+               <div className="min-w-0">
                   <div className="flex text-amber-400 mb-1">
                     {[1,2,3,4,5].map(i => <Star key={i} size={12} fill="currentColor" />)}
                   </div>
-                  <p className="text-[10px] uppercase tracking-widest text-slate-500 font-bold">Excelência Comprovada</p>
+                  <p className="text-[9px] uppercase tracking-wide text-slate-500 font-bold sm:text-[10px] sm:tracking-widest">Excelência comprovada</p>
                </div>
             </div>
           </div>
           
           <div className="relative group lg:pl-10 mt-10 lg:mt-0 w-full flex justify-center">
               <div className="absolute inset-0 bg-blue-500/10 rounded-[2.5rem] blur-3xl -z-10"></div>
-              <div className="bg-white rounded-[2.5rem] p-6 md:p-10 shadow-2xl border border-slate-100 w-full max-w-[500px]">
+              <div className="relative w-full max-w-[500px] overflow-hidden rounded-[2.5rem] border border-blue-100/80 bg-white p-6 shadow-[0_24px_70px_rgba(37,99,235,0.16)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_32px_85px_rgba(37,99,235,0.22)] focus-within:shadow-[0_32px_85px_rgba(37,99,235,0.22)] md:p-10">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-blue-400/70 to-transparent"
+                />
                 <div className="mb-8 text-center lg:text-left">
-                    <h3 className="text-2xl font-black text-slate-900 tracking-tight mb-2">Consulta Gratuita</h3>
-                    <p className="text-slate-500 text-sm">Receba um plano personalizado em minutos.</p>
+                    <h3 className="text-2xl font-black text-slate-900 tracking-tight mb-2">Avaliação inicial gratuita</h3>
+                    <p className="text-slate-500 text-sm">Peça uma proposta adaptada às necessidades da sua família.</p>
                 </div>
                 <LeadForm />
               </div>
@@ -100,28 +108,7 @@ export function Home() {
         </div>
       </section>
 
-      {/* 2. SELOS INSTITUCIONAIS */}
-      <section className="py-12 md:py-16 bg-white border-b border-gray-50">
-        <div className="container mx-auto px-4">
-          <p className="text-center text-[10px] font-bold tracking-[0.4em] uppercase text-slate-400 mb-12">Certificações & Garantias</p>
-          <div className="flex flex-col md:flex-row justify-center items-center gap-8 md:gap-32 opacity-60 hover:opacity-100 transition-opacity duration-700">
-            <div className="flex items-center gap-3">
-                <Award size={28} className="text-slate-900" />
-                <span className="text-[10px] font-black uppercase leading-tight tracking-widest text-left">Segurança Social<br/>Certificada</span>
-            </div>
-            <div className="flex items-center gap-3">
-                <CheckSquare size={28} className="text-slate-900" />
-                <span className="text-[10px] font-black uppercase leading-tight tracking-widest text-left">ERS Registo<br/>nº 15293</span>
-            </div>
-            <div className="flex items-center gap-3">
-                <Shield size={28} className="text-slate-900" />
-                <span className="text-[10px] font-black uppercase leading-tight tracking-widest text-left">Seguro Liberty<br/>500.000€</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. A FILOSOFIA (BENTO GRID) */}
+      {/* 2. A FILOSOFIA (BENTO GRID) */}
       <section className="py-20 md:py-32 container mx-auto px-4">
         <div className="grid lg:grid-cols-12 gap-6 md:gap-10">
           <div className="lg:col-span-7 relative rounded-[2.5rem] md:rounded-[4rem] overflow-hidden h-[450px] md:h-[700px] shadow-2xl">
@@ -137,8 +124,8 @@ export function Home() {
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent"></div>
             <div className="absolute bottom-8 left-8 md:bottom-16 md:left-16 right-8 md:right-16">
                 <span className="text-blue-400 font-black text-[10px] uppercase tracking-[0.3em] mb-4 block">Individualidade</span>
-                <h2 className="text-3xl md:text-5xl font-bold text-white mb-4 md:mb-6 tracking-tighter">O luxo da <br/>atenção plena.</h2>
-                <p className="text-slate-300 max-w-md text-base md:text-lg font-light leading-relaxed">Cada gesto, cada medicação e cada conversa são orquestrados por uma equipa técnica multidisciplinar.</p>
+                <h2 className="text-3xl md:text-5xl font-bold text-white mb-4 md:mb-6 tracking-tighter">Atenção a <br/>cada detalhe.</h2>
+                <p className="text-slate-300 max-w-md text-base md:text-lg font-light leading-relaxed">A equipa acompanha as rotinas do dia a dia, respeita as orientações relativas à medicação e atende às necessidades de cada pessoa.</p>
             </div>
           </div>
           
@@ -148,8 +135,8 @@ export function Home() {
                     <Heart size={30} />
                 </div>
                 <div>
-                    <h3 className="text-2xl md:text-3xl font-bold mb-4 md:mb-6 tracking-tight">Cuidado Paliativo</h3>
-                    <p className="text-slate-400 text-sm md:text-base leading-relaxed font-light">Especialistas formados para lidar com casos complexos com a máxima delicadeza e rigor clínico.</p>
+                    <h3 className="text-2xl md:text-3xl font-bold mb-4 md:mb-6 tracking-tight">Cuidados paliativos</h3>
+                    <p className="text-slate-400 text-sm md:text-base leading-relaxed font-light">Profissionais preparados para acompanhar situações complexas com cuidado, respeito e rigor.</p>
                 </div>
             </div>
             <div className="bg-slate-50 rounded-[2.5rem] md:rounded-[4rem] p-10 md:p-16 text-slate-900 flex flex-col justify-between border border-slate-100 transition-transform hover:scale-[1.02] duration-500">
@@ -157,8 +144,8 @@ export function Home() {
                     <BellRing size={30} />
                 </div>
                 <div>
-                    <h3 className="text-2xl md:text-3xl font-bold mb-4 md:mb-6 tracking-tight">Resposta Imediata</h3>
-                    <p className="text-slate-500 text-sm md:text-base leading-relaxed font-light">Coordenação ativa 24/7. Em situações críticas, a nossa equipa de enfermagem responde sem hesitação.</p>
+                    <h3 className="text-2xl md:text-3xl font-bold mb-4 md:mb-6 tracking-tight">Acompanhamento permanente</h3>
+                    <p className="text-slate-500 text-sm md:text-base leading-relaxed font-light">Coordenação disponível 24 horas por dia. Em situações urgentes, a nossa equipa de enfermagem está disponível para prestar apoio.</p>
                 </div>
             </div>
           </div>
@@ -235,16 +222,18 @@ export function Home() {
           <h2 className="text-6xl md:text-8xl font-black text-slate-900 tracking-tighter mb-16 leading-tight">
             Dê o primeiro passo <br/>para a tranquilidade.
           </h2>
-          <button 
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="group relative inline-flex items-center gap-6 bg-slate-900 text-white px-16 py-8 rounded-full font-black text-xl hover:bg-blue-700 transition-all shadow-[0_30px_60px_rgba(0,0,0,0.2)]"
+          <a
+            href={getWhatsAppUrl('Olá! Gostaria de pedir uma avaliação de cuidados ao domicílio.')}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group relative inline-flex items-center gap-4 rounded-full bg-slate-900 px-8 py-6 text-base font-black text-white shadow-[0_30px_60px_rgba(0,0,0,0.2)] transition-all hover:bg-blue-700 sm:gap-6 sm:px-16 sm:py-8 sm:text-xl"
           >
-            SOLICITAR CONSULTA PRIVADA
+            PEDIR AVALIAÇÃO
             <ArrowRight className="group-hover:translate-x-3 transition-transform" size={24} />
-          </button>
+          </a>
           <div className="mt-16 flex justify-center gap-12 text-[10px] font-black uppercase tracking-[0.3em] text-slate-400">
-             <span className="flex items-center gap-2"><CheckCircle2 size={14} className="text-blue-500"/> Privacidade Total</span>
-             <span className="flex items-center gap-2"><CheckCircle2 size={14} className="text-blue-500"/> Sem Compromisso</span>
+              <span className="flex items-center gap-2"><CheckCircle2 size={14} className="text-blue-500"/> Privacidade e discrição</span>
+              <span className="flex items-center gap-2"><CheckCircle2 size={14} className="text-blue-500"/> Sem compromisso</span>
           </div>
         </div>
       </section>

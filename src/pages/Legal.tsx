@@ -39,7 +39,7 @@ export function PrivacyPage() {
       <p>Última atualização: 1 de dezembro de 2026.</p>
       <Section title="Responsável pelo tratamento">
         <p>
-          O responsável é <strong>Cuidado em casa </strong>, com sede em <strong>Cascais - Portugal</strong>.
+          O responsável é <strong>a empresa Bons Cuidados</strong>, com sede em <strong>Cascais, Portugal</strong>.
           Contacto para questões de privacidade: <strong>cuidadoralinjoy@gmail.com</strong>.
           Os contactos publicados atualmente no site não são consistentes e precisam de validação.
         </p>
@@ -47,7 +47,7 @@ export function PrivacyPage() {
       <Section title="Dados tratados e finalidades">
         <ul className="list-disc space-y-2 pl-6">
           <li>
-            Nos pedidos de orçamento: nome, telefone, cidade, necessidade de cuidados selecionada
+            Nos pedidos de orçamento: nome, número de telefone, localidade, necessidade de cuidados selecionada
             e urgência indicada, para responder ao pedido e preparar o contacto comercial.
           </li>
           <li>
@@ -105,16 +105,16 @@ export function CookiesPage() {
   return (
     <LegalLayout title="Política de Cookies">
       <p>Última atualização: 1 de dezembro de 2026.</p>
-      <Section title="O que o site utiliza atualmente">
+      <Section title="O que este site utiliza atualmente">
         <p>
-          Na análise do código da aplicação não foram encontrados scripts de analytics, publicidade
-          ou pixels de rastreamento. O aviso deste site guarda a opção “Entendi” no armazenamento
-          local do navegador (<code>localStorage</code>), para memorizar que o aviso foi visto.
+          Na análise do código da aplicação não foram encontrados scripts de análise estatística,
+          publicidade ou pixels de rastreamento. O aviso deste site guarda a opção “Compreendi” no
+          armazenamento local do navegador (<code>localStorage</code>), para registar que o aviso foi visto.
           Este armazenamento não é um cookie.
         </p>
         <p>
-          A verificação foi feita no código disponível e não substitui uma inspeção do site
-          publicado, dos cabeçalhos do alojamento ou dos serviços externos. EmailJS e os destinos
+          A verificação foi feita no código disponível e não substitui uma análise do site
+          publicado, dos cabeçalhos do alojamento ou dos serviços externos. O EmailJS e os destinos
           externos de WhatsApp ou candidatura devem ser verificados separadamente.
         </p>
       </Section>
@@ -128,7 +128,7 @@ export function CookiesPage() {
       </Section>
       <Section title="Serviços de terceiros">
         <p>
-          Ao seguir uma ligação para EmailJS, WhatsApp ou para o formulário externo de candidatura,
+          Ao seguir uma ligação para o EmailJS, o WhatsApp ou o formulário externo de candidatura,
           passa a utilizar um serviço de terceiros sujeito às próprias políticas e tecnologias.
           Confirme os fornecedores e as respetivas ligações antes da publicação desta política.
         </p>
@@ -143,7 +143,7 @@ export function TermsPage() {
       <p>Última atualização: 1 de dezembro de 2026.</p>
       <Section title="Identificação">
         <p>
-          O site é operado por <strong>Cuidado em casa, 308513819, Cascais - Portugal</strong>. A identificação empresarial apresentada no rodapé deve ser
+          O site é operado por <strong>Bons Cuidados, 308513819, Cascais, Portugal</strong>. A identificação empresarial apresentada no rodapé deve ser
           confirmada antes da publicação.
         </p>
       </Section>
@@ -172,8 +172,8 @@ export function TermsPage() {
       </Section>
       <Section title="Lei aplicável">
         <p>
-          <strong>Estes termos devem ser revistos para refletir a entidade jurídica e os serviços efetivamente prestados pela Cuidado em Casa.</strong>
-           A presente utilização do website rege-se pela lei aplicável em Portugal, sendo competente, para a resolução de quaisquer litígios emergentes, o foro da comarca da sede da entidade, sem prejuízo das regras legais imperativas de defesa do consumidor.
+          <strong>Estes termos devem ser revistos para refletir a entidade jurídica e os serviços efetivamente prestados pela Bons Cuidados.</strong>
+          A utilização deste site rege-se pela lei aplicável em Portugal. Para a resolução de litígios, é competente o tribunal da comarca da sede da entidade, sem prejuízo das regras legais de defesa do consumidor.
         </p>
       </Section>
     </LegalLayout>

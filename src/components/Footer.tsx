@@ -18,11 +18,15 @@ export function Footer() {
           
           {/* Coluna 1: Branding */}
           <div className="space-y-6">
-            <h3 className="text-white text-3xl font-black tracking-tighter uppercase">
-              Cuidado em <span className="text-[#1E4FD9]"> casa</span>
-            </h3>
+            <img
+              src="/logo-bons-cuidados.png"
+              alt="Bons Cuidados"
+              className="h-auto w-36 brightness-0 invert"
+              width="1376"
+              height="768"
+            />
             <p className="text-sm leading-relaxed max-w-xs font-light">
-              Líder em atendimento domiciliar humanizado em Portugal. Proporcionamos dignidade e o padrão ouro de saúde no conforto do lar.
+              Cuidados domiciliários em Portugal, prestados com respeito pela dignidade e pelo bem-estar de cada pessoa, no conforto do seu lar.
             </p>
             <div className="flex gap-3">
               {/*<a href="#" className="p-3 bg-slate-900/50 rounded-xl hover:bg-[#1E4FD9] hover:text-white transition-all duration-300 group">
@@ -40,7 +44,22 @@ export function Footer() {
             <ul className="space-y-4 text-sm">
               <li>
                 <Link to="/" className="hover:text-[#1E4FD9] transition-colors flex items-center gap-3 group">
-                  <div className="w-1 h-1 bg-[#1E4FD9] rounded-full group-hover:w-3 transition-all"></div> Home
+                  <div className="w-1 h-1 bg-[#1E4FD9] rounded-full group-hover:w-3 transition-all"></div> Início
+                </Link>
+              </li>
+              <li>
+                <Link to="/quem-somos" className="hover:text-[#1E4FD9] transition-colors flex items-center gap-3 group">
+                  <div className="w-1 h-1 bg-[#1E4FD9] rounded-full group-hover:w-3 transition-all"></div> Quem Somos
+                </Link>
+              </li>
+              <li>
+                <Link to="/servicos" className="hover:text-[#1E4FD9] transition-colors flex items-center gap-3 group">
+                  <div className="w-1 h-1 bg-[#1E4FD9] rounded-full group-hover:w-3 transition-all"></div> Serviços
+                </Link>
+              </li>
+              <li>
+                <Link to="/zonas-de-atendimento" className="hover:text-[#1E4FD9] transition-colors flex items-center gap-3 group">
+                  <div className="w-1 h-1 bg-[#1E4FD9] rounded-full group-hover:w-3 transition-all"></div> Zonas de Atendimento
                 </Link>
               </li>
               <li>
@@ -50,12 +69,12 @@ export function Footer() {
               </li>
               <li>
                 <Link to="/planos" className="hover:text-[#1E4FD9] transition-colors flex items-center gap-3 group">
-                  <div className="w-1 h-1 bg-[#1E4FD9] rounded-full group-hover:w-3 transition-all"></div> Nossos Planos
+                  <div className="w-1 h-1 bg-[#1E4FD9] rounded-full group-hover:w-3 transition-all"></div> Planos
                 </Link>
               </li>
               <li>
                 <Link to="/seja-cuidadora" className="hover:text-[#1E4FD9] transition-colors flex items-center gap-3 group">
-                  <div className="w-1 h-1 bg-[#1E4FD9] rounded-full group-hover:w-3 transition-all"></div> Trabalhe Conosco
+                  <div className="w-1 h-1 bg-[#1E4FD9] rounded-full group-hover:w-3 transition-all"></div> Trabalhe Connosco
                 </Link>
               </li>
             </ul>
@@ -63,7 +82,7 @@ export function Footer() {
 
           {/* Coluna 3: Contacto */}
           <div>
-            <h4 className="text-white font-bold mb-8 uppercase tracking-[0.2em] text-[10px]">Contacto Privado</h4>
+            <h4 className="text-white font-bold mb-8 uppercase tracking-[0.2em] text-[10px]">Contactos</h4>
             <ul className="space-y-5 text-sm">
               <li className="flex items-center gap-4 group cursor-pointer">
                 <div className="p-2.5 bg-slate-900/50 rounded-lg group-hover:bg-[#1E4FD9]/10 transition-colors">
@@ -81,7 +100,7 @@ export function Footer() {
                 <div className="p-2.5 bg-slate-900/50 rounded-lg">
                   <MapPin size={16} className="text-[#1E4FD9]" />
                 </div>
-                <span>Cascais - Lisboa, PT</span>
+                <span>Cascais e Lisboa, Portugal</span>
               </li>
             </ul>
           </div>
@@ -96,12 +115,12 @@ export function Footer() {
             <div className="space-y-5 relative z-10">
               <div>
                 <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-1">Escritório</p>
-                <p className="text-sm font-medium text-slate-300">Seg a Sex, 09h às 18h</p>
+                <p className="text-sm font-medium text-slate-300">Segunda a sexta-feira, das 9h às 18h</p>
               </div>
               <div className="pt-5 border-t border-white/5">
                 <div className="flex items-center gap-2 mb-2">
                   <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse shadow-[0_0_10px_rgba(34,197,94,0.5)]"></div>
-                  <p className="text-[9px] font-black text-green-500 uppercase tracking-widest">Urgências 24/7</p>
+                  <p className="text-[9px] font-black text-green-500 uppercase tracking-widest">Urgências 24 horas por dia</p>
                 </div>
                 <p className="text-xs text-slate-400 leading-relaxed italic">
                   Linha de enfermagem em plantão permanente para famílias.
@@ -113,7 +132,7 @@ export function Footer() {
 
         {/* Créditos Finais */}
         <div className="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-6 text-[9px] font-bold uppercase tracking-[0.2em] text-slate-500">
-          <p>© {currentYear} Cuidado em casa Unipessoal Lda. Todos os direitos reservados.</p>
+          <p>© {currentYear} Bons Cuidados. Todos os direitos reservados.</p>
           <div className="flex gap-8">
             <Link to="/privacidade" className="hover:text-white transition-colors">Privacidade</Link>
             <Link to="/cookies" className="hover:text-white transition-colors">Cookies</Link>

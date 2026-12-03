@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
+import { getWhatsAppUrl } from '../utils/whatsapp';
 
 export function Navbar() {
   const location = useLocation();
@@ -23,18 +24,16 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Fecha o menu ao mudar de rota (clicar num link)
-  useEffect(() => {
-    setIsOpen(false);
-  }, [location]);
-
   const isActive = (path: string) => location.pathname === path;
 
   const navLinks = [
-    { name: 'HOME', path: '/' },
+    { name: 'INÍCIO', path: '/' },
+    { name: 'QUEM SOMOS', path: '/quem-somos' },
+    { name: 'SERVIÇOS', path: '/servicos' },
+    { name: 'ZONAS', path: '/zonas-de-atendimento' },
     { name: 'METODOLOGIA', path: '/metodologia' },
     { name: 'PLANOS', path: '/planos' },
-    { name: 'TRABALHE CONOSCO', path: '/seja-cuidadora' },
+    { name: 'TRABALHE CONNOSCO', path: '/seja-cuidadora' },
   ];
 
   return (
@@ -44,21 +43,26 @@ export function Navbar() {
       }`}>
         <div className="container mx-auto px-6 flex justify-between items-center">
           
-          {/* Logo */}
-          <Link to="/" className="flex items-center gap-1 z-[110]">
-            <span className="text-[#1E4FD9] text-2xl font-black tracking-tighter uppercase">
-              Cuidado em <span className="text-[#1E4FD9]">Casa</span>
-            </span>
+          {/* Logótipo */}
+          <Link to="/" onClick={() => setIsOpen(false)} className="z-[110] flex shrink-0 items-center">
+            <img
+              src="/logo-bons-cuidados.png"
+              alt="Bons Cuidados"
+              className="h-auto w-28 sm:w-36"
+              width="1376"
+              height="768"
+            />
           </Link>
 
-          {/* Links Desktop */}
-          <div className="hidden lg:flex items-center gap-10">
-            <div className="flex gap-8">
+          {/* Ligações para computador */}
+          <div className="hidden lg:flex items-center gap-4">
+            <div className="flex gap-4 xl:gap-5">
               {navLinks.map((link) => (
                 <Link
                   key={link.path}
                   to={link.path}
-                  className={`text-[13px] font-bold tracking-widest transition-all relative group ${
+                  onClick={() => setIsOpen(false)}
+                  className={`text-[10px] font-bold tracking-wide transition-all relative group xl:text-[11px] ${
                     isActive(link.path) ? 'text-[#1E4FD9]' : 'text-slate-500 hover:text-[#1E4FD9]'
                   }`}
                 >
@@ -70,26 +74,30 @@ export function Navbar() {
               ))}
             </div>
 
-            <Link
-              to="/planos"
-              className="bg-[#2563EB] text-white px-8 py-3.5 rounded-full text-[13px] font-extrabold uppercase tracking-widest shadow-lg shadow-blue-200 hover:bg-blue-700 transition-all"
+            <a
+              href={getWhatsAppUrl('Olá! Gostaria de pedir uma avaliação de cuidados ao domicílio.')}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="whitespace-nowrap rounded-full bg-[#2563EB] px-4 py-3 text-[11px] font-extrabold uppercase tracking-wide text-white shadow-lg shadow-blue-200 transition-all hover:bg-blue-700"
             >
-              Solicitar Orçamento
-            </Link>
+              Fale connosco
+            </a>
           </div>
 
-          {/* Botão Hambúrguer Mobile */}
+          {/* Botão do menu em dispositivos móveis */}
           <button 
             className="lg:hidden relative z-[110] text-slate-600 p-2"
             onClick={() => setIsOpen(!isOpen)}
+            aria-label={isOpen ? 'Fechar menu' : 'Abrir menu'}
+            aria-expanded={isOpen}
           >
             {isOpen ? <X size={32} /> : <Menu size={32} />}
           </button>
         </div>
       </nav>
 
-      {/* MENU MOBILE (Drawer) */}
-      {/* Overlay escuro */}
+      {/* Menu para dispositivos móveis */}
+      {/* Fundo escurecido */}
       <div 
         className={`fixed inset-0 bg-black/60 backdrop-blur-sm z-[101] transition-opacity duration-300 lg:hidden ${
           isOpen ? 'opacity-100 visible' : 'opacity-0 invisible'
@@ -97,7 +105,7 @@ export function Navbar() {
         onClick={() => setIsOpen(false)}
       />
 
-      {/* Painel lateral */}
+      {/* Painel lateral do menu */}
       <div className={`fixed top-0 right-0 h-full w-[85%] max-w-[320px] bg-white z-[105] shadow-2xl transform transition-transform duration-300 ease-in-out lg:hidden ${
         isOpen ? 'translate-x-0' : 'translate-x-full'
       }`}>
@@ -115,13 +123,15 @@ export function Navbar() {
             </Link>
           ))}
           
-          <Link
-            to="/planos"
+          <a
+            href={getWhatsAppUrl('Olá! Gostaria de pedir uma avaliação de cuidados ao domicílio.')}
+            target="_blank"
+            rel="noopener noreferrer"
             onClick={() => setIsOpen(false)}
             className="mt-4 bg-[#2563EB] text-white px-6 py-4 rounded-full text-center font-bold text-sm shadow-xl"
           >
-            Solicitar Orçamento
-          </Link>
+            Fale connosco
+          </a>
         </div>
       </div>
     </>

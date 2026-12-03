@@ -1,22 +1,23 @@
+import { getWhatsAppUrl } from '../utils/whatsapp';
+
 export function WhatsAppButton() {
-  const phone = '351926893603';
-  const message = "Olá! Gostaria de um orçamento para cuidadora de idosos.";
+  const message = 'Olá! Gostaria de pedir um orçamento para cuidados ao domicílio.';
 
   return (
     <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-2 group">
-      {/* Balão de Texto (Tooltip) que aparece no hover */}
+      {/* Mensagem de ajuda apresentada ao passar o rato */}
       <div className="bg-white text-gray-800 text-sm font-bold py-2 px-4 rounded-2xl shadow-xl border border-gray-100 opacity-0 group-hover:opacity-100 transition-opacity duration-300 mb-2 pointer-events-none transform translate-y-2 group-hover:translate-y-0">
         Precisa de ajuda? 👋
       </div>
 
       <a
-        href={`https://wa.me/${phone}?text=${encodeURIComponent(message)}`}
+        href={getWhatsAppUrl(message)}
         target="_blank"
         rel="noopener noreferrer"
         className="relative bg-green-500 text-white p-4 rounded-full shadow-[0_10px_25px_rgba(34,197,94,0.4)] transition-all duration-300 hover:scale-110 hover:bg-green-600 active:scale-95 flex items-center justify-center overflow-hidden"
-        aria-label="Chamar no WhatsApp"
+        aria-label="Contactar pelo WhatsApp"
       >
-        {/* Efeito de Brilho Animado (Pulse) */}
+        {/* Efeito luminoso ao interagir com o botão */}
         <span className="absolute inset-0 rounded-full bg-white opacity-0 hover:animate-ping pointer-events-none"></span>
 
         <svg 

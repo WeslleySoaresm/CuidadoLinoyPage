@@ -5,16 +5,16 @@ export function Metodologia() {
   return (
     <div className="min-h-screen bg-[#FDFDFD] pb-32 overflow-hidden">
       
-      {/* 1. HERO - ELEGÂNCIA EDITORIAL */}
+      {/* Apresentação */}
       <section className="relative pt-44 pb-24 px-4">
-        {/* Elementos Orgânicos de Fundo */}
+        {/* Elementos decorativos de fundo */}
         <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-blue-50/50 rounded-full blur-[120px] -z-10 opacity-70"></div>
         <div className="absolute -left-20 top-40 w-[300px] h-[300px] bg-indigo-50/50 rounded-full blur-[100px] -z-10 opacity-60"></div>
 
         <div className="container mx-auto text-center relative">
           <div className="inline-flex items-center gap-3 px-5 py-2 bg-white rounded-full shadow-[0_4px_20px_rgba(0,0,0,0.03)] border border-gray-100 mb-10">
             <Sparkles size={14} className="text-blue-600" />
-            <span className="text-[10px] font-black uppercase tracking-[0.4em] text-slate-400">The Methodology</span>
+            <span className="text-[10px] font-black uppercase tracking-[0.4em] text-slate-400">A nossa metodologia</span>
           </div>
           
           <h1 className="text-7xl md:text-[110px] font-black text-slate-900 mb-10 tracking-tighter leading-[0.85]">
@@ -23,29 +23,29 @@ export function Metodologia() {
           </h1>
           
           <p className="text-xl text-slate-500 max-w-2xl mx-auto leading-relaxed font-light tracking-wide">
-            Fundimos protocolos clínicos de elite com uma sensibilidade humana sem precedentes. É o que chamamos de <span className="font-bold text-slate-900">Engenharia do Cuidado</span>.
+            Aliamos práticas de cuidado responsáveis a uma abordagem humana e próxima. Cada plano é pensado de acordo com as necessidades e rotinas da pessoa acompanhada.
           </p>
         </div>
       </section>
 
-      {/* 2. PILARES - GLASS MORPHISM DE LUXO */}
+      {/* Princípios do acompanhamento */}
       <section className="py-24 container mx-auto px-4 relative">
         <div className="grid lg:grid-cols-3 gap-10">
           {[
             {
               icon: Brain,
-              title: "Neuro-Arquitetura",
-              desc: "Implementamos estímulos cognitivos baseados em plasticidade neural para preservar a identidade e a memória."
+              title: "Estímulo cognitivo",
+              desc: "Propomos atividades ajustadas às capacidades e aos interesses da pessoa, respeitando a sua história e as suas rotinas."
             },
             {
               icon: HeartPulse,
-              title: "Vigilância Clínica",
-              desc: "Um sistema de monitorização silencioso e constante, garantindo segurança sem invadir a privacidade do lar."
+              title: "Atenção ao bem-estar",
+              desc: "Acompanhamos as necessidades do dia a dia com respeito pela privacidade e pelo conforto de cada pessoa."
             },
             {
               icon: Activity,
-              title: "Bio-Cinética",
-              desc: "Planos de mobilidade desenhados por fisioterapeutas para manter a independência motora com dignidade."
+              title: "Mobilidade e autonomia",
+              desc: "Incentivamos a mobilidade possível e a participação nas tarefas quotidianas, de acordo com as orientações aplicáveis."
             }
           ].map((item, i) => (
             <div key={i} className="group relative p-12 rounded-[4rem] bg-white border border-gray-50 shadow-[0_30px_70px_rgba(0,0,0,0.03)] hover:shadow-blue-100/50 transition-all duration-700">
@@ -59,41 +59,41 @@ export function Metodologia() {
         </div>
       </section>
 
-      {/* 3. A JORNADA - LUXO EXPERIENCIAL */}
+      {/* Etapas do acompanhamento */}
       <section className="py-40 bg-[#050A18] rounded-[5rem] mx-4 md:mx-10 shadow-2xl text-white overflow-hidden relative">
-        {/* Linha de luz sutil no fundo */}
+        {/* Elemento decorativo */}
         <div className="absolute top-0 left-1/2 w-px h-full bg-gradient-to-b from-transparent via-blue-500/20 to-transparent hidden md:block"></div>
 
         <div className="container mx-auto px-4 relative z-10">
           <div className="text-center mb-32">
-            <h2 className="text-5xl md:text-7xl font-black tracking-tighter mb-6">Protocolo de Elite</h2>
-            <p className="text-blue-400 font-black uppercase tracking-[0.3em] text-xs font-serif italic">A sequência da excelência</p>
+            <h2 className="text-5xl md:text-7xl font-black tracking-tighter mb-6">Como funciona</h2>
+            <p className="text-blue-400 font-black uppercase tracking-[0.3em] text-xs font-serif italic">Etapas do acompanhamento</p>
           </div>
 
           <div className="space-y-40 max-w-6xl mx-auto">
             {[
               { 
                 step: "01", 
-                title: "Diagnóstico Multidimensional", 
-                content: "Realizamos uma imersão técnica nas necessidades fisiológicas e psicológicas do assistido antes do primeiro turno.",
+                title: "Avaliação inicial",
+                content: "Conversamos com a pessoa e a família para compreender as necessidades, rotinas e expectativas antes de iniciar o acompanhamento.",
                 icon: Microscope 
               },
               { 
                 step: "02", 
-                title: "PCI: Plano Individualizado", 
-                content: "Construímos um 'blueprint' de cuidado que orquestra alimentação, medicação e lazer de forma cirúrgica.",
+                title: "Plano de acompanhamento",
+                content: "Organizamos o apoio necessário no dia a dia, tendo em conta as rotinas, preferências e orientações partilhadas pela família.",
                 icon: ClipboardCheck 
               },
               { 
                 step: "03", 
-                title: "Matching por Algoritmo Humano", 
-                content: "Avaliamos a sinergia de personalidade entre o cuidador e a família para garantir um convívio harmonioso.",
+                title: "Escolha do profissional",
+                content: "Procuramos encontrar um profissional adequado às necessidades da pessoa e à dinâmica da família.",
                 icon: Star 
               },
               { 
                 step: "04", 
-                title: "Supervisão de Auditoria", 
-                content: "Controle de qualidade ininterrupto com visitas de enfermagem para assegurar o padrão Cuidado em Casa.",
+                title: "Acompanhamento e revisão",
+                content: "Mantemos contacto com a família e revemos o plano sempre que as necessidades ou as rotinas se alterem.",
                 icon: ShieldCheck 
               }
             ].map((item, i) => (
@@ -119,7 +119,7 @@ export function Metodologia() {
         </div>
       </section>
 
-      {/* 4. CTA CONCIERGE - O FORMULÁRIO COMO CONVITE PRIVADO */}
+      {/* Pedido de avaliação */}
       <section id="contato-metodologia" className="py-40 container mx-auto px-4">
         <div className="max-w-6xl mx-auto bg-white rounded-[5rem] shadow-[0_100px_150px_rgba(0,0,0,0.06)] overflow-hidden border border-gray-100 flex flex-col lg:flex-row">
           
@@ -131,24 +131,24 @@ export function Metodologia() {
                 <Info className="text-white" />
               </div>
               <h3 className="text-5xl font-black mb-8 leading-none tracking-tighter">
-                O próximo nível <br/>do cuidado.
+                Um plano pensado <br/>para a sua família.
               </h3>
               <p className="text-slate-400 text-lg font-light leading-relaxed">
-                Agende uma consulta técnica privada para desenharmos juntos o protocolo ideal para a sua família.
+                Fale connosco para partilhar as necessidades da sua família e perceber que tipo de acompanhamento poderá ser adequado.
               </p>
             </div>
 
             <div className="mt-20 pt-10 border-t border-white/10 relative z-10">
-              <p className="text-[10px] font-black tracking-[0.3em] uppercase text-blue-500 mb-2">Exclusive Coverage</p>
-              <p className="text-2xl font-bold font-serif italic">Lisboa | Cascais | Sintra</p>
+              <p className="text-[10px] font-black tracking-[0.3em] uppercase text-blue-500 mb-2">Zonas de atendimento</p>
+              <p className="text-2xl font-bold font-serif italic">Lisboa | Cascais | Oeiras</p>
             </div>
           </div>
           
           <div className="p-6 sm:p-10 lg:w-3/5 lg:p-20 bg-white">
             <div className="mb-12">
-              <h4 className="text-3xl font-black text-slate-900 tracking-tighter mb-4">Solicitar Avaliação Técnica</h4>
+              <h4 className="text-3xl font-black text-slate-900 tracking-tighter mb-4">Pedir uma avaliação</h4>
               <p className="text-slate-400 font-light flex items-center gap-2 italic">
-                Sua privacidade é nossa prioridade absoluta <ChevronRight size={14}/>
+                A sua privacidade é uma prioridade <ChevronRight size={14}/>
               </p>
             </div>
             <LeadForm />

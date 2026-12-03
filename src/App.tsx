@@ -10,6 +10,9 @@ import { SeoManager } from './components/SeoManager';
 const Planos = lazy(() => import('./pages/Planos').then(({ Planos }) => ({ default: Planos })));
 const SejaCuidadora = lazy(() => import('./pages/SejaCuidadora').then(({ SejaCuidadora }) => ({ default: SejaCuidadora })));
 const Metodologia = lazy(() => import('./pages/Metodologia').then(({ Metodologia }) => ({ default: Metodologia })));
+const Sobre = lazy(() => import('./pages/Sobre').then(({ Sobre }) => ({ default: Sobre })));
+const Servicos = lazy(() => import('./pages/Servicos').then(({ Servicos }) => ({ default: Servicos })));
+const ZonasAtendimento = lazy(() => import('./pages/ZonasAtendimento').then(({ ZonasAtendimento }) => ({ default: ZonasAtendimento })));
 const PrivacyPage = lazy(() => import('./pages/Legal').then(({ PrivacyPage }) => ({ default: PrivacyPage })));
 const CookiesPage = lazy(() => import('./pages/Legal').then(({ CookiesPage }) => ({ default: CookiesPage })));
 const TermsPage = lazy(() => import('./pages/Legal').then(({ TermsPage }) => ({ default: TermsPage })));
@@ -38,6 +41,9 @@ export default function App() {
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/metodologia" element={<Metodologia />} />
+              <Route path="/quem-somos" element={<Sobre />} />
+              <Route path="/servicos" element={<Servicos />} />
+              <Route path="/zonas-de-atendimento" element={<ZonasAtendimento />} />
               <Route path="/planos" element={<Planos />} />
               <Route path="/seja-cuidadora" element={<SejaCuidadora />} />
               <Route path="/privacidade" element={<PrivacyPage />} />
